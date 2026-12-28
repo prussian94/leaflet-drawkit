@@ -265,12 +265,13 @@ The leaflet-draw import and migration guide, documentation and a React example. 
 - **React:** the example works with react-leaflet 5 on Leaflet 1.9, and with the beta of version 6 on Leaflet 2. That was tried by hand in new apps, not in the tests.
 - **Screen readers:** axe-core finds no problems in the library, and the tests check what's said. Nobody has listened to a real screen reader yet.
 
+Version 1.0.0 is on npm since December 28, 2026, and the demo is at https://prussian94.github.io/leaflet-drawkit/. The workflows in `.github/` run the tests on every push, and every night also with the newest beta of Leaflet 2.
+
 Still to do, because it needs the owner of the repository:
 
-1. Push the code. Until then, the links on npm to the guides don't work. The workflows in `.github/` run the tests, every night also with the newest beta of Leaflet 2. They haven't run yet.
-2. Choose "GitHub Actions" as the source in the Pages settings, and add the demo's address to the README.
-3. Try drawing and editing with NVDA or VoiceOver.
-4. Add the library to Leaflet's plugin directory, with a pull request that adds `docs/_plugins/edit-geometries/leaflet-drawkit.md`:
+1. Add the demo's address to the README.
+2. Try drawing and editing with NVDA or VoiceOver.
+3. Add the library to Leaflet's plugin directory, with a pull request that adds `docs/_plugins/edit-geometries/leaflet-drawkit.md`:
 
    ```md
    ---

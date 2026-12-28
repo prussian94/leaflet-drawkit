@@ -255,8 +255,8 @@ for (const leaflet of ['1', '2'] as const) {
 			test('the buttons stay in place, so that Undo can be tapped again and again', async ({app}) => {
 				await app.button('Polygon').tap();
 				await app.tap([200, 200], [400, 200], [400, 400], [300, 450]);
-				const undo = app.page.locator('.ldk-bar').getByRole('button', {name: 'Undo'});
-				const {x, y} = (await undo.boundingBox())!;
+				const bar = app.page.locator('.ldk-bar'), undo = bar.getByRole('button', {name: 'Undo'});
+				const {x, y} = (await undo.boundingBox())!, {width} = (await bar.boundingBox())!;
 				for (let left = 3; left >= 0; left--) {
 					await app.tap([x + 5, y + 5]);
 					const now = (await undo.boundingBox())!;
@@ -264,7 +264,7 @@ for (const leaflet of ['1', '2'] as const) {
 					expect(await app.bar()).toHaveLength([0, 1, 3, 5][left]);
 				}
 				await app.button('Marker').tap(); // the next drawing starts with a small bar again
-				expect((await app.page.locator('.ldk-bar').boundingBox())!.width).toBeLessThan(250);
+				expect((await bar.boundingBox())!.width).toBeLessThan(width * 0.75); // how wide it is depends on the font
 			});
 
 			test('the label is above the finger while it drags', async ({app}) => {

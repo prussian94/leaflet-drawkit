@@ -8,7 +8,7 @@ export default defineConfig({
 	fullyParallel: true,
 	timeout: 10_000,
 	forbidOnly: !!process.env.CI,
-	reporter: 'dot',
+	reporter: process.env.CI ? [['dot'], ['github']] : 'dot', // the second one shows on GitHub's page which tests failed
 	workers: '65%',
 	use: {baseURL: 'http://127.0.0.1:5187', viewport: {width: 1000, height: 640}},
 	globalSetup: './test/browser/setup.ts',
