@@ -52,8 +52,9 @@ for (const {type, count, label} of shapes) for (const leaflet of ['1', '2'] as c
 					});
 					return times.sort((a, b) => a - b)[30];
 				};
+				// without a movement, it would be a mouse that stands still, and the cross for the arrow keys would stay
 				const send = (type: string, x: number, y: number, buttons = 1) => container.dispatchEvent(new PointerEvent(type, {
-					clientX: x, clientY: y, pointerId: 1, pointerType: 'mouse', isPrimary: true, bubbles: true, cancelable: true, buttons
+					clientX: x, clientY: y, movementX: 1, pointerId: 1, pointerType: 'mouse', isPrimary: true, bubbles: true, cancelable: true, buttons
 				}));
 
 				const start = time(() => { draw.select(layer); }, () => { draw.select(null); });

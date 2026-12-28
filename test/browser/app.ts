@@ -188,7 +188,7 @@ export class App {
 
 	/** What unfinished drawings have left on the map. */
 	drafts(): Promise<number> {
-		const ours = '.ldk-handles, .ldk-handle, .ldk-snap, .ldk-guide';
+		const ours = '.ldk-handles, .ldk-handle, .ldk-picker, .ldk-snap, .ldk-guide'; // these are always there
 		return this.page.evaluate(ours => map.getPane('drawkit')!.querySelectorAll(`:scope > :not(${ours})`).length, ours);
 	}
 

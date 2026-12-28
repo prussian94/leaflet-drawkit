@@ -70,7 +70,8 @@ everywhere(() => {
 			'zoom': () => app.page.evaluate(zoom => { map.setZoom(zoom, {animate: false}); }, pick([12, 13, 14]))
 		};
 		const names = [...Object.keys(actions), 'click', 'click', 'click', 'drag a handle', 'start a tool'], done: string[] = [];
-		const isTyping = () => app.page.locator('.ldk-words[role=textbox]').count(); // events only tell the app about a text when it's done
+		// events only tell the app about a text or a number when it's done
+		const isTyping = () => app.page.locator('.ldk-words[role=textbox], .ldk-bar input:focus').count();
 		for (let i = 0; i < 60; i++) {
 			const name = pick(names);
 			done.push(name);
