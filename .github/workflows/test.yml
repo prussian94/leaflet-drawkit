@@ -1,0 +1,45 @@
+name: Tests
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+  schedule: # every night, with the newest beta of Leaflet 2
+    - cron: '17 3 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: {node-version: 24, cache: npm}
+      - run: npm ci
+      - if: github.event_name == 'schedule'
+        run: npm install --no-save leaflet-v2@npm:leaflet@beta
+      - run: npm run ${{ matrix.check }}
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [lint, types, 'test:unit', 'test:package']
+
+  browsers:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: {node-version: 24, cache: npm}
+      - run: npm ci
+      - if: github.event_name == 'schedule'
+        run: npm install --no-save leaflet-v2@npm:leaflet@beta
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: npx playwright test --project=${{ matrix.browser }}
+      - run: npx playwright test --project="${{ matrix.browser }} speed" --no-deps

@@ -1,0 +1,9 @@
+{
+	// the same files against Leaflet 2.0
+	"extends": "./tsconfig.json",
+	"compilerOptions": {
+		"paths": {
+			"leaflet": ["./node_modules/leaflet-v2/dist/types/index.d.ts"]
+		}
+	}
+}

@@ -1,0 +1,20 @@
+{
+	// checks the library and the demo against Leaflet 1.9
+	"compilerOptions": {
+		"target": "es2022",
+		"lib": ["es2022", "dom", "dom.iterable"],
+		"module": "esnext",
+		"moduleResolution": "bundler",
+		"allowImportingTsExtensions": true,
+		"verbatimModuleSyntax": true,
+		"strict": true,
+		"noUnusedLocals": true,
+		"noUnusedParameters": true,
+		"noFallthroughCasesInSwitch": true,
+		"skipLibCheck": true,
+		"stripInternal": true,
+		"noEmit": true,
+		"types": []
+	},
+	"include": ["src", "demo/*.ts", "test/page"]
+}

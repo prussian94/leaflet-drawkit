@@ -1,0 +1,67 @@
+{
+	"name": "leaflet-drawkit",
+	"version": "1.0.0",
+	"description": "Draw and edit shapes on Leaflet 1.9 and 2.0 maps",
+	"keywords": ["leaflet", "leaflet-plugin", "map", "draw", "edit", "geojson", "gis"],
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/prussian94/leaflet-drawkit.git"
+	},
+	"type": "module",
+	"types": "./dist/types/index.d.ts",
+	"module": "./dist/leaflet-drawkit.js",
+	"exports": {
+		".": {
+			"types": "./dist/types/index.d.ts",
+			"default": "./dist/leaflet-drawkit.js"
+		},
+		"./compat": {
+			"types": "./dist/types/compat/index.d.ts",
+			"default": "./dist/compat.js"
+		},
+		"./style.css": {
+			"types": "./dist/style.css.d.ts",
+			"default": "./dist/style.css"
+		}
+	},
+	"unpkg": "./dist/leaflet-drawkit.global.js",
+	"jsdelivr": "./dist/leaflet-drawkit.global.js",
+	"sideEffects": ["*.css", "./dist/compat.js", "./src/compat/index.ts", "./demo/*", "./test/page/*"],
+	"files": ["dist"],
+	"devEngines": {
+		"runtime": {
+			"name": "node",
+			"version": ">=22.12"
+		}
+	},
+	"scripts": {
+		"dev": "vite --open",
+		"build": "vite build --mode lib && vite build --mode compat && tsc -p tsconfig.build.json",
+		"build:demo": "vite build",
+		"prepack": "npm run build",
+		"lint": "oxlint",
+		"types": "tsc && tsc -p tsconfig.leaflet2.json && tsc -p test",
+		"test:unit": "vitest run",
+		"test:package": "npm run build && tsc -p test/package && tsc -p test/package/tsconfig.leaflet2.json",
+		"test:browser": "playwright test",
+		"test": "npm run lint && npm run types && npm run test:unit && npm run test:package && npm run test:browser"
+	},
+	"peerDependencies": {
+		"leaflet": "^1.9.0 || ^2.0.0-beta.1"
+	},
+	"dependencies": {
+		"@types/geojson": "^7946.0.16"
+	},
+	"devDependencies": {
+		"@playwright/test": "^1.66.1",
+		"@types/leaflet": "^1.9.23",
+		"@types/node": "^24.0.0",
+		"leaflet": "1.9.4",
+		"leaflet-v2": "npm:leaflet@2.0.0-beta.6",
+		"oxlint": "^1.99.0",
+		"typescript": "^7.1.2",
+		"vite": "^8.4.6",
+		"vitest": "^5.1.2"
+	}
+}

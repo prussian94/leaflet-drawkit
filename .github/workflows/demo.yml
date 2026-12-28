@@ -1,0 +1,33 @@
+name: Demo
+
+# Puts the demo on GitHub Pages. For that, "Source" has to be "GitHub Actions" in the Pages settings of the repository.
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: demo
+  cancel-in-progress: true
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: {node-version: 24, cache: npm}
+      - run: npm ci
+      - run: npm run build:demo
+      - uses: actions/upload-pages-artifact@v5
+        with: {path: demo-dist}
+      - id: deploy
+        uses: actions/deploy-pages@v5

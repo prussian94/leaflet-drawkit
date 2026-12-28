@@ -1,0 +1,498 @@
+/* Colors and sizes. To change them, set any of these on your page or on the map. */
+:where(:root, :host) {
+	--ldk-accent: #1a6fe8;
+	--ldk-on-accent: #fff;
+	--ldk-error: #d92d20;
+	--ldk-guide: #d6249f;
+	--ldk-handle: #fff;
+	--ldk-surface: #fff;
+	--ldk-text: #1f2329;
+	--ldk-hover: #e9ecf1;
+	--ldk-border: #0003;
+	--ldk-size: 36px;
+	--ldk-radius: 8px;
+}
+
+/*
+ * The browser's own colors for a page. They're dark where the page asks for it with the CSS property color-scheme.
+ * The function light-dark() would do that too, but some build tools replace it with something that needs their help.
+ */
+@supports (color: color-mix(in srgb, Canvas, CanvasText)) {
+	:where(:root, :host) {
+		--ldk-surface: Canvas;
+		--ldk-text: color-mix(in srgb, CanvasText 88%, Canvas);
+		--ldk-hover: color-mix(in srgb, CanvasText 10%, Canvas);
+		--ldk-border: color-mix(in srgb, CanvasText 20%, transparent);
+	}
+}
+
+@media (pointer: coarse) {
+	:where(:root, :host) {
+		--ldk-size: 44px;
+	}
+}
+
+/* Handles and unfinished drawings */
+
+.leaflet-pane.leaflet-drawkit-pane {
+	z-index: 630;
+	pointer-events: none;
+}
+
+/*
+ * Many pages and CSS frameworks have styles for every button, or for other elements. With `all: unset`, ours don't get
+ * them. The part `[type]` does nothing else than make these rules count more than something like `button:hover`.
+ */
+
+/* The two colors are for painting: the outline and the inside of a handle. */
+.leaflet-map-pane .ldk-handles {
+	all: unset;
+	position: absolute;
+	z-index: 300;
+	color: var(--ldk-accent);
+	caret-color: var(--ldk-handle);
+}
+
+.ldk-handle[type] {
+	all: unset;
+	position: absolute;
+	z-index: 301;
+	width: 22px;
+	height: 22px;
+	margin: -11px 0 0 -11px;
+	border-radius: 50%;
+}
+
+.ldk-handle:focus-visible {
+	outline: 2px solid var(--ldk-accent);
+	box-shadow: 0 0 0 4px var(--ldk-handle);
+}
+
+.ldk-next {
+	position: absolute;
+	z-index: 301;
+	box-sizing: border-box;
+	width: 12px;
+	height: 12px;
+	margin: -6px 0 0 -6px;
+	border: 2px solid var(--ldk-accent);
+	border-radius: 50%;
+	background: var(--ldk-handle);
+	opacity: .75;
+}
+
+/* What the arrow keys move while drawing: a cross with a light edge, so that it's visible on every map. */
+.ldk-cross {
+	position: absolute;
+	z-index: 800;
+	top: -15px;
+	left: -15px;
+	width: 30px;
+	height: 30px;
+	background:
+		linear-gradient(var(--ldk-accent) 0 0) 50% 50% / 2px 26px,
+		linear-gradient(var(--ldk-accent) 0 0) 50% 50% / 26px 2px,
+		linear-gradient(var(--ldk-handle) 0 0) 50% 50% / 6px 30px,
+		linear-gradient(var(--ldk-handle) 0 0) 50% 50% / 30px 6px;
+	background-repeat: no-repeat;
+	pointer-events: none;
+}
+
+/* The place in a shape where the arrow keys choose another one, or move all of it. It only shows for the keyboard. */
+.ldk-picker[type] {
+	all: unset;
+	position: absolute;
+	z-index: 301;
+	box-sizing: border-box;
+	width: 22px;
+	height: 22px;
+	margin: -11px 0 0 -11px;
+	border: 2px solid var(--ldk-accent);
+	border-radius: 50%;
+	background: radial-gradient(var(--ldk-accent) 3px, var(--ldk-handle) 4px);
+	opacity: 0;
+}
+
+.ldk-picker[type]:focus-visible {
+	outline: 2px solid var(--ldk-handle);
+	opacity: 1;
+}
+
+/* A point can't go here. The unfinished shape gets the same color. */
+.ldk-wrong {
+	border-color: var(--ldk-error);
+}
+
+/* Where a point snaps to, and the lines that it's on. The line starts at its left end, and is moved and turned from there. */
+.ldk-snap {
+	position: absolute;
+	z-index: 302;
+	box-sizing: border-box;
+	width: 18px;
+	height: 18px;
+	margin: -9px 0 0 -9px;
+	border: 2px solid var(--ldk-guide);
+	border-radius: 50%;
+}
+
+.ldk-guide {
+	position: absolute;
+	z-index: 299;
+	height: 0;
+	margin-top: -.5px;
+	border-top: 1px dashed var(--ldk-guide);
+	transform-origin: 0 .5px;
+}
+
+/* A text on the map. Its marker has no size, and is in the middle of it. */
+.ldk-words {
+	position: absolute;
+	box-sizing: border-box;
+	width: max-content;
+	min-width: 1.5em;
+	max-width: 300px;
+	padding: 4px 8px;
+	border-radius: 4px;
+	background: #fff;
+	color: #000;
+	font: 16px/1.3 Arial, sans-serif;
+	text-align: center;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+.ldk-text:focus {
+	outline: none;
+}
+
+.ldk-text:focus-visible > .ldk-words,
+.ldk-words:focus {
+	outline: 2px solid var(--ldk-accent);
+	outline-offset: 2px;
+}
+
+/* While someone types it */
+.ldk-words[role=textbox] {
+	cursor: text;
+	pointer-events: auto;
+	-webkit-user-select: text;
+	user-select: text;
+}
+
+/* While someone selects words, the text reaches behind the whole map. Otherwise the selection jumps when the mouse goes past it. */
+.ldk-words[role=textbox]:active::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset: -2000px;
+}
+
+/* `:not(a)` makes this count more than Leaflet's own cursor on a map, but less than the one while the map pans. */
+[data-ldk-cursor]:not(a),
+[data-ldk-cursor] .leaflet-interactive {
+	cursor: var(--ldk-cursor);
+}
+
+/* Toolbar, and the bar at the bottom */
+
+/* On a low map, the groups go side by side, and a group that's still too high gets more columns. */
+.ldk-toolbar {
+	display: flex;
+	flex-flow: column wrap;
+	gap: 8px;
+	align-content: flex-start;
+	align-items: flex-start;
+}
+
+.leaflet-right .ldk-toolbar {
+	flex-wrap: wrap-reverse;
+}
+
+.ldk-group,
+.ldk-bar {
+	border-radius: var(--ldk-radius);
+	background: var(--ldk-surface);
+	color: var(--ldk-text);
+	box-shadow: 0 0 0 1px var(--ldk-border), 0 2px 6px #0003;
+}
+
+.ldk-group {
+	display: grid;
+	grid-auto-flow: column;
+	grid-template-rows: repeat(var(--ldk-rows, 99), auto);
+}
+
+.ldk-group + .ldk-group {
+	grid: none / repeat(var(--ldk-columns, 1), auto);
+}
+
+.ldk-button[type] {
+	all: unset;
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	min-width: var(--ldk-size);
+	height: var(--ldk-size);
+	border-radius: var(--ldk-radius);
+	font: 600 14px/1 system-ui, sans-serif;
+	cursor: pointer;
+	touch-action: manipulation;
+}
+
+.ldk-button:focus-visible {
+	z-index: 1;
+	outline: 2px solid var(--ldk-accent);
+	outline-offset: 1px;
+}
+
+.ldk-button[type][aria-disabled=true] {
+	background: none;
+	cursor: default;
+}
+
+.ldk-button[type][aria-pressed=true],
+.ldk-button[type].ldk-primary {
+	background: var(--ldk-accent);
+	color: var(--ldk-on-accent);
+}
+
+.ldk-button[type].ldk-primary {
+	padding: 0 14px;
+}
+
+/* Only the icon, because the tooltip is part of the button. */
+[aria-disabled=true] > .ldk-icon,
+.ldk-primary[aria-disabled=true] {
+	opacity: .35;
+}
+
+.ldk-icon {
+	pointer-events: none;
+	width: 20px;
+	height: 20px;
+	fill: none;
+	stroke: currentcolor;
+	stroke-width: 1.8;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.ldk-bar {
+	position: absolute;
+	z-index: 1000;
+	bottom: 28px;
+	left: 50%;
+	box-sizing: border-box;
+	width: max-content;
+	max-width: calc(100% - 20px);
+	padding: 4px;
+	transform: translateX(-50%);
+	font: 14px/1.3 system-ui, sans-serif;
+	cursor: default;
+}
+
+.ldk-hint {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.ldk-sentences {
+	flex: 1;
+	padding: 0 8px;
+}
+
+.ldk-keys {
+	opacity: .7;
+}
+
+.ldk-rows {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 2px 16px;
+	padding: 6px 8px;
+}
+
+.ldk-rows > .ldk-button[type] {
+	padding: 0 14px;
+	border: 1px solid var(--ldk-border);
+}
+
+/* A measurement: its name and its value */
+.ldk-row {
+	white-space: nowrap;
+}
+
+.ldk-row span {
+	all: unset;
+	margin-inline-end: 4px;
+	opacity: .7;
+}
+
+.ldk-row b {
+	all: unset;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+/* A number that people can change. The line below it says so, without looking like a form. */
+.ldk-input[type] {
+	all: unset;
+	box-sizing: border-box;
+	max-width: 100%;
+	padding: 1px 2px;
+	border-bottom: 1px dotted;
+	border-radius: 3px 3px 0 0;
+	font: inherit;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	cursor: text;
+	pointer-events: auto;
+	-webkit-user-select: text;
+	user-select: text;
+}
+
+.ldk-input[type]::placeholder {
+	color: inherit;
+	opacity: .5;
+}
+
+.ldk-input[type]:focus {
+	border-bottom-color: transparent;
+	outline: 2px solid var(--ldk-accent);
+	outline-offset: 1px;
+}
+
+/* It stays like this, wherever the pointer is. */
+.ldk-input[type].ldk-typed {
+	border-bottom: 1px solid var(--ldk-accent);
+	color: var(--ldk-accent);
+}
+
+.ldk-input[type][aria-invalid=true] {
+	border-bottom-color: var(--ldk-error);
+	color: var(--ldk-error);
+	outline-color: var(--ldk-error);
+}
+
+/* Only for screen readers */
+.ldk-status {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+}
+
+/* The measurements next to the point that's being placed or moved */
+.ldk-label {
+	position: absolute;
+	z-index: 1001;
+	top: 0;
+	left: 0;
+	display: grid;
+	grid-template-columns: auto auto;
+	gap: 0 6px;
+	padding: 5px 9px;
+	border-radius: 6px;
+	background: #1f2329e6;
+	color: #fff;
+	box-shadow: 0 0 0 1px var(--ldk-border), 0 2px 6px #0003;
+	font: 12px/1.5 system-ui, sans-serif;
+	pointer-events: none;
+}
+
+.ldk-label .ldk-row {
+	display: contents;
+}
+
+/* Why a point can't go somewhere. The dark label needs a lighter red than the bar. */
+.ldk-problem {
+	color: var(--ldk-error);
+	font-weight: 600;
+}
+
+.ldk-label .ldk-problem {
+	color: #ff9c93;
+}
+
+[class^=ldk-][hidden] {
+	display: none;
+}
+
+/* Safari on phones zooms in on fields with smaller letters. */
+@media (pointer: coarse) {
+	.ldk-input[type] {
+		padding: 6px 4px;
+		font-size: 16px;
+	}
+}
+
+@media (hover: hover) {
+	.ldk-input[type]:hover:not(:focus) {
+		background: var(--ldk-hover);
+	}
+
+	.ldk-button:hover:not([aria-pressed=true], [aria-disabled=true], .ldk-primary) {
+		background: var(--ldk-hover);
+	}
+
+	/* Tooltips, next to the toolbar and above the bar at the bottom */
+	.ldk-button[data-tip]:hover {
+		z-index: 1;
+	}
+
+	.ldk-button[data-tip]:is(:hover, :focus-visible)::after {
+		content: attr(data-tip);
+		position: absolute;
+		left: calc(100% + 8px);
+		padding: 6px 8px;
+		border-radius: 6px;
+		background: #1f2329;
+		color: #fff;
+		font: 13px/1 system-ui, sans-serif;
+		white-space: nowrap;
+		pointer-events: none;
+	}
+
+	.leaflet-right .ldk-button[data-tip]::after {
+		right: calc(100% + 8px);
+		left: auto;
+	}
+
+	.ldk-bar .ldk-button[data-tip]::after {
+		bottom: calc(100% + 8px);
+		left: auto;
+	}
+}
+
+/* In high contrast mode, browsers drop shadows and replace the colors. Without this, all buttons and handles look the same. */
+@media (forced-colors: active) {
+	.leaflet-map-pane .ldk-handles {
+		forced-color-adjust: none;
+		color: CanvasText;
+		caret-color: Canvas;
+	}
+
+	.ldk-group,
+	.ldk-bar,
+	.ldk-label {
+		outline: 1px solid;
+	}
+
+	.ldk-snap,
+	.ldk-guide {
+		forced-color-adjust: none;
+		border-color: Highlight;
+	}
+
+	.ldk-button[type][aria-pressed=true],
+	.ldk-button[type].ldk-primary {
+		forced-color-adjust: none;
+		background: Highlight;
+		color: HighlightText;
+	}
+}

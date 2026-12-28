@@ -1,0 +1,8 @@
+{
+	// what runs in Node: the tests, and the settings in the folder above
+	"extends": "../tsconfig.json",
+	"compilerOptions": {
+		"types": ["node"]
+	},
+	"include": ["*.ts", "unit", "browser", "../*.config.ts"]
+}

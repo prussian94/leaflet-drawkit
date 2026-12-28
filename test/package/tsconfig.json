@@ -1,0 +1,12 @@
+{
+	// the settings of a typical app that has Leaflet 1.9
+	"compilerOptions": {
+		"target": "es2022",
+		"lib": ["es2022", "dom"],
+		"module": "nodenext",
+		"strict": true,
+		"noEmit": true,
+		"types": []
+	},
+	"files": ["app.ts", "compat.ts"]
+}

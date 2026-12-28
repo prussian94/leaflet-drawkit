@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>leaflet-drawkit demo</title>
+		<link rel="icon" href="data:,">
+		<link rel="stylesheet" href="style.css">
+		<script type="module" src="main.ts"></script>
+	</head>
+	<body>
+		<main>
+			<h1 class="hidden">leaflet-drawkit demo</h1>
+			<div id="map"></div>
+		</main>
+
+		<button id="toggle" type="button" aria-controls="panel" aria-expanded="false">Data</button>
+
+		<aside id="panel" aria-label="Data and settings" hidden>
+			<form id="settings">
+				<fieldset>
+					<legend>Leaflet</legend>
+					<label><input type="radio" name="leaflet" value="1"> 1.9</label>
+					<label><input type="radio" name="leaflet" value="2"> 2.0 beta</label>
+				</fieldset>
+				<fieldset>
+					<legend>Shapes as</legend>
+					<label><input type="radio" name="renderer" value="svg"> SVG</label>
+					<label><input type="radio" name="renderer" value="canvas"> Canvas</label>
+				</fieldset>
+				<fieldset>
+					<legend>Theme</legend>
+					<label><input type="radio" name="theme" value="light"> Light</label>
+					<label><input type="radio" name="theme" value="dark"> Dark</label>
+				</fieldset>
+				<fieldset>
+					<legend>Units</legend>
+					<label><input type="radio" name="units" value="metric"> Metric</label>
+					<label><input type="radio" name="units" value="imperial"> Imperial</label>
+					<label><input type="radio" name="units" value="nautical"> Nautical</label>
+				</fieldset>
+				<fieldset>
+					<legend>Draw</legend>
+					<label><input type="radio" name="repeat" value="no"> One shape</label>
+					<label><input type="radio" name="repeat" value="yes"> Several</label>
+				</fieldset>
+				<fieldset>
+					<legend>Edges</legend>
+					<label><input type="radio" name="crossing" value="yes"> Can cross</label>
+					<label><input type="radio" name="crossing" value="no"> Can't cross</label>
+				</fieldset>
+				<fieldset>
+					<legend>Snapping</legend>
+					<label><input type="radio" name="snap" value="yes"> On</label>
+					<label><input type="radio" name="snap" value="no"> Off</label>
+				</fieldset>
+			</form>
+
+			<section aria-labelledby="data-title">
+				<h2 id="data-title">GeoJSON</h2>
+				<pre id="data" tabindex="0"></pre>
+				<div class="buttons">
+					<button id="copy" type="button">Copy</button>
+					<button id="download" type="button">Download</button>
+					<button id="open" type="button">Open</button>
+					<button id="clear" type="button">Clear</button>
+				</div>
+				<p id="message" role="status"></p>
+				<input id="file" type="file" accept=".json,.geojson,application/geo+json" hidden>
+			</section>
+
+			<section aria-labelledby="events-title">
+				<h2 id="events-title">Events</h2>
+				<ol id="events"></ol>
+			</section>
+		</aside>
+	</body>
+</html>
