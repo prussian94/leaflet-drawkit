@@ -269,9 +269,8 @@ Version 1.0.0 is on npm since December 28, 2026, and the demo is at https://prus
 
 Still to do, because it needs the owner of the repository:
 
-1. Add the demo's address to the README.
-2. Try drawing and editing with NVDA or VoiceOver.
-3. Add the library to Leaflet's plugin directory, with a pull request that adds `docs/_plugins/edit-geometries/leaflet-drawkit.md`:
+1. Try drawing and editing with NVDA or VoiceOver.
+2. Add the library to Leaflet's plugin directory, with a pull request that adds `docs/_plugins/edit-geometries/leaflet-drawkit.md`:
 
    ```md
    ---

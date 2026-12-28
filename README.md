@@ -2,6 +2,8 @@
 
 Draw and edit shapes on [Leaflet](https://leafletjs.com/) maps with a mouse, by touch or with only the keyboard. It works with Leaflet 1.9 and 2.0.
 
+**[Try the demo](https://prussian94.github.io/leaflet-drawkit/)**
+
 It draws lines, polygons, rectangles, circles, ellipses, arcs, sectors, arrows, corridors, orbits, markers and text. Shapes can be cut, split and merged. You see the measurements while you draw, and you can type exact numbers instead. Points snap to other shapes, sizes are right in meters everywhere on the map, and everything can still be edited after saving and loading.
 
 ```sh
@@ -12,14 +14,14 @@ npm install leaflet leaflet-drawkit
 
 ## Try it
 
-With a copy of this repository and [Node.js](https://nodejs.org/) 22.12 or later:
+The [demo](https://prussian94.github.io/leaflet-drawkit/) is a map to draw on. Its Data button opens a panel with the drawing as GeoJSON, and switches for the units, the Leaflet version and more.
+
+To run it on your own computer, you need a copy of this repository and [Node.js](https://nodejs.org/) 22.12 or later:
 
 ```sh
 npm install
 npm run dev
 ```
-
-This opens a map to draw on. The Data button opens a panel with the drawing as GeoJSON, and switches for the units, the Leaflet version and more.
 
 | To do this | Mouse or touch | Keys |
 |---|---|---|
